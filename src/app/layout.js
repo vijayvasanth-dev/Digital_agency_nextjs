@@ -18,11 +18,36 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
+    
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      
+      <body className="min-h-full flex flex-col">
+        
+
+      <nav className="fixed top-0 left-0 right-0 z-90 border-b border-neutral-800/50 bg-neutral-950/70 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+            <span className="text-xl font-bold tracking-tighter uppercase">AURA</span>
+            <div className="flex items-center gap-8 text-sm font-medium text-neutral-400">
+              <a href="#services" className="hover:text-white transition-colors">Services</a>
+              <a href="#portfolio" className="hover:text-white transition-colors">Portfolio</a>
+              <a href="#contact" className="rounded-full bg-white px-4 py-2 text-black hover:bg-neutral-200 transition-colors">Work with us</a>
+            </div>
+          </div>
+        </nav>
+        
+        {children}
+        
+
+      <footer className="border-t border-neutral-900 bg-neutral-950 py-8 text-center text-xs text-neutral-500">
+          <p>&copy; {new Date().getFullYear()} Aura Creative. All rights reserved.</p>
+      </footer>
+        
+        </body>
+     
     </html>
+    
   );
 }
